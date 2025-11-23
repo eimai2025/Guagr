@@ -109,7 +109,7 @@ export default function Home() {
       setVisualization({ type: result.visualizationSuggestion, shouldShow: result.shouldVisualize });
     } catch(e) {
       console.error("AI flow failed", e);
-      setVisualization({ type: 'text', shouldShow: false }); // Fallback
+      setVisualization({ type: 'text', shouldShow: true }); // Fallback to show text split
     }
   };
   
@@ -162,9 +162,9 @@ export default function Home() {
 
               <div className="relative h-24 flex items-center justify-center">
                 {isRoundEnding && <p className="text-lg font-semibold animate-pulse">Calculating results...</p>}
-                {!isRoundEnding && showResults && visualization && (
+                {!isRoundEnding && showResults && (
                    <div className="w-full animate-in fade-in duration-500">
-                     {visualization.shouldShow ? (
+                     {visualization?.shouldShow ? (
                         <VoteResultChart data={[
                           { name: 'up', value: votes.up, fill: 'hsl(var(--chart-1))' },
                           { name: 'down', value: votes.down, fill: 'hsl(var(--chart-2))' }
